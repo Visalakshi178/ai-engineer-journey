@@ -19,3 +19,6 @@ print(f"The shop sells {len(shop)} items now.")
 brush_pack_buy = shop[2]["price"] * 3
 customer_buy = brush_pack_buy + shop[0]["price"]
 print(f"The total cost for the customer is ${customer_buy:.2f}.")
+
+print("It's a great sketchbook.")  # Clean
+print("It's a great sketchbook.")
