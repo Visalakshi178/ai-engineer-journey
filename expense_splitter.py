@@ -1,12 +1,28 @@
-people = []
-count = 0
+paid = {}
+
 while True:
     name = input("Enter your name: ")
-    if name == "done":
+    if name.lower() == "done":
         break
     spent = float(input(f"How much did {name} pay? "))
-    people.append((name, spent))
-    count += 1
-print(count)
-for person in people:
-    print(f"{person[0]} paid ${person[1]:.2f}")
+    if name in paid:
+        paid[name] += spent
+    else:
+        paid[name] = spent
+
+total = sum(paid.values())
+
+share = total / len(paid)
+
+print(f"The total of the trip is ${total}")
+
+print(f"Each person's share: ${share:.2f}")
+
+for name in paid:
+    balance = paid[name] - share
+    if abs(balance) < 0.005:
+        print(f"{name} is settled up")
+    elif balance > 0:
+        print(f"{name} gets back ${balance:.2f}")
+    else:
+        print(f"{name} owes ${abs(balance):.2f}")
