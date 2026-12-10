@@ -32,4 +32,8 @@ def print_balances(paid: dict[str, float], share: float, currency: str = "€") 
             print(f"{name} owes {currency}{abs(balance):.2f}")
 
 
-help(calculate_share)
+currency = "€"
+paid = collect_payments()
+share = calculate_share(paid, currency)
+print(f"Each person's share is {currency}{share:.2f}")
+print_balances(paid, share, currency=currency)
